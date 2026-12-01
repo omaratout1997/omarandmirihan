@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omar &amp; Mirihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
+<script>
+(()=>{const r=document.documentElement.style,enc=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+r.setProperty('--grain',enc('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>'));
+r.setProperty('--crush',enc('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420"><filter id="v"><feTurbulence type="fractalNoise" baseFrequency=".007 .02" numOctaves="4" seed="7" stitchTiles="stitch"/><feDiffuseLighting surfaceScale="5" lighting-color="#ff8a8a"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#v)"/></svg>'));
+r.setProperty('--seq',enc('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="10.4"><defs><radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a8323f"/><stop offset=".5" stop-color="#5a0614"/><stop offset="1" stop-color="#2a0007"/></radialGradient></defs><g fill="url(#g)"><circle cx="0" cy="0" r="5.4"/><circle cx="12" cy="0" r="5.4"/><circle cx="6" cy="5.2" r="5.4"/><circle cx="0" cy="10.4" r="5.4"/><circle cx="12" cy="10.4" r="5.4"/></g><circle cx="5" cy="4" r=".9" fill="#ffd0d0" opacity=".5"/></svg>'));
+})();
+</script>
+<style>
+/* VOICE: a disco dream behind red velvet; glamorous, playful, black tie.
+   IDEA: an embellished couture invitation: wine velvet edged with sequins, beaded silver stars, mirror balls, rocket and playing-card patches.
+   PICTURE: the full first screen is the invitation, corners heavy with beadwork, revealed by velvet stage curtains and a heart spotlight.
+   COLOUR and TYPE: wine #57000e to #3d000b, cream #f4dbaf, silver beads with navy and red accents. Fraunces (wonky) capitals throughout.
+   LAYOUT: centred invitation text; sections below continue the same velvet with countdown marquee, the evening, a ticket RSVP. */
+:root{color-scheme:dark;--wine:#57000e;--wine2:#5e0916;--edge:#3d000b;--cream:#f4dbaf;--cream2:#e6c99a;--rose:#883045;--navy:#1c2a66}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--edge);color:var(--cream);font:18px/1.55 "Fraunces",Georgia,serif;font-variation-settings:"opsz" 14,"SOFT" 0,"WONK" 0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100svh}
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;background:var(--grain);opacity:.12;mix-blend-mode:overlay;animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+a{color:inherit}
+.caps{text-transform:uppercase;letter-spacing:.02em}
+.disp{font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;font-weight:400}
+
+/* velvet surface shared by every section */
+.velvet{position:relative;isolation:isolate;background:var(--crush),var(--wine);background-blend-mode:multiply,normal;background-size:420px,auto}
+.hero.velvet{background:radial-gradient(ellipse 60% 48% at 50% 46%,#5e0a16 0%,transparent 70%),var(--crush),var(--wine);background-blend-mode:normal,multiply,normal;background-size:auto,420px,auto}
+.velvet::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--seq);background-size:9px 7.8px;-webkit-mask:linear-gradient(90deg,#000,transparent 24%,transparent 76%,#000);mask:linear-gradient(90deg,#000,transparent 24%,transparent 76%,#000);opacity:.5}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:clamp(120px,22vw,180px) 18px clamp(200px,44vw,330px)}
+#curtain{position:absolute;inset:0;width:100%;height:100%;z-index:20}
+.cue{position:absolute;left:0;right:0;bottom:max(8vh,calc(env(safe-area-inset-bottom) + 24px));z-index:21;text-align:center;transition:opacity .8s}
+.cue b{display:block;font-size:clamp(30px,7.5vw,52px);line-height:1;font-weight:400;font-variation-settings:"opsz" 144,"WONK" 1;text-transform:uppercase;letter-spacing:.02em;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.7)}
+.cue span{display:inline-block;margin-top:14px;padding:10px 22px;border:1px solid rgba(244,219,175,.6);border-radius:999px;font-size:15px;letter-spacing:.04em;background:rgba(20,0,5,.35);backdrop-filter:blur(3px);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 26px rgba(255,170,190,.45)}}
+.hero.open .cue{opacity:0;pointer-events:none}
+#tap{position:absolute;inset:0;z-index:22;cursor:pointer;background:none;border:0}
+.hero.open #tap{display:none}
+.hero.done #curtain{pointer-events:none;visibility:hidden}
+
+.inv{position:relative;z-index:10;width:min(100%,620px);text-align:center;opacity:0;transform:scale(.96);transition:opacity 1.6s ease .3s,transform 2s cubic-bezier(.2,.7,.2,1) .3s;text-shadow:0 2px 14px rgba(40,0,6,.6)}
+.hero.open .inv{opacity:1;transform:none}
+.inv p{margin:0}
+.sm{font-size:clamp(14px,3.6vw,19px);line-height:1.25;text-transform:uppercase;letter-spacing:.015em;font-variation-settings:"opsz" 24,"WONK" 1}
+.inv h1{margin:clamp(16px,4vw,26px) 0 clamp(16px,4vw,24px);font-size:clamp(50px,14.5vw,104px);line-height:.95;font-weight:400;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;text-transform:uppercase;letter-spacing:.005em}
+.day{margin-top:clamp(20px,5vw,30px)!important;font-size:clamp(46px,12vw,80px);line-height:.9;font-variation-settings:"opsz" 144,"WONK" 1}
+.day sup{font-size:.48em;vertical-align:.82em;margin-left:.04em}
+.mon{font-size:clamp(34px,9vw,58px);line-height:1.05;text-transform:uppercase;font-variation-settings:"opsz" 144,"WONK" 1}
+.ven{margin-top:clamp(16px,4vw,24px)!important}
+.tie{margin-top:clamp(14px,3.6vw,22px)!important}
+.it{margin-top:clamp(16px,4vw,22px)!important;font-style:italic;font-size:clamp(12px,3.1vw,15px);letter-spacing:.03em;text-transform:uppercase;font-variation-settings:"opsz" 18}
+.scrollcue{display:inline-grid;justify-items:center;gap:2px;margin-top:22px;font-size:15px;text-decoration:none;opacity:.85}
+.scrollcue svg{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* decorations */
+.d{position:absolute;pointer-events:none;z-index:5;opacity:0}
+.d>svg,.d>canvas{display:block;width:100%;height:100%;overflow:visible}
+.hero.open .d,.band .d.in,footer .d.in{animation:pop 1.4s cubic-bezier(.2,1.3,.4,1) both;animation-delay:var(--dl,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(var(--r0,-20deg))}to{opacity:1;transform:none}}
+.d .inner{transform:rotate(var(--rot,0deg));transform-box:fill-box;transform-origin:center}
+.spinslow{animation:rot 80s linear infinite;transform-origin:center;transform-box:fill-box}
+.spinrec{animation:rot 6s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes rot{to{transform:rotate(360deg)}}
+.tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.25;transform:scale(.55)}}
+.float{animation:float 5s ease-in-out infinite}
+.sway1,.sway2{transform-box:fill-box;transform-origin:50% 100%;animation:dance 1.8s ease-in-out infinite alternate}.sway2{animation-delay:-.9s}
+@keyframes dance{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-2px)}}
+@keyframes float{50%{transform:translate(4px,-8px) rotate(2deg)}}
+.flame{animation:fl .14s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes fl{to{transform:scaleY(.8);opacity:.8}}
+.ball{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+
+#flecks{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity 3s}
+#flecks.on{opacity:.75}
+
+/* ---------- sections ---------- */
+.band{display:grid;justify-items:center;text-align:center;padding:clamp(80px,11vw,130px) max(5vw,18px);overflow:hidden}
+.band h2{margin:0 0 6px;font-size:clamp(34px,8vw,56px);line-height:1;font-weight:400;text-transform:uppercase;font-variation-settings:"opsz" 144,"WONK" 1}
+.lede{margin:0 auto 34px;max-width:34ch;font-size:clamp(14px,3.6vw,17px);text-transform:uppercase;letter-spacing:.02em;color:var(--cream2);font-variation-settings:"opsz" 24}
+.reveal{position:relative;z-index:6;opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.in{opacity:1;transform:none}
+
+.marquee{position:relative;width:min(100%,640px);padding:clamp(42px,6vw,54px) clamp(34px,5vw,50px) clamp(38px,5vw,46px);border-radius:24px;background:radial-gradient(90% 80% at 50% 0%,rgba(160,40,60,.35),transparent 70%),linear-gradient(180deg,#2a0008,#130003);box-shadow:inset 0 0 0 1.5px var(--cream),inset 0 0 0 6px #2a0008,inset 0 0 0 7px rgba(244,219,175,.4),0 30px 70px rgba(0,0,0,.65)}
+.bulb{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffdf2,#ffe2a6 45%,#a8743a 78%);box-shadow:0 0 6px 2px rgba(255,214,150,.7),0 0 16px rgba(255,190,120,.4);animation:chase 1.2s steps(1) infinite}
+@keyframes chase{0%{opacity:1}33%{opacity:.22;box-shadow:none}}
+.marquee h2{font-size:clamp(26px,6vw,40px)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,14px);margin-top:20px}
+.count div{padding:16px 2px 12px;border-radius:10px;background:linear-gradient(180deg,#4a0010,#1e0005);box-shadow:inset 0 1px 0 rgba(255,220,200,.12),inset 0 -10px 18px rgba(0,0,0,.5),0 0 0 1px rgba(244,219,175,.35)}
+.count b{display:block;font-size:clamp(30px,8vw,50px);line-height:1;font-weight:400;font-variation-settings:"opsz" 144,"WONK" 1;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--cream2)}
+
+.hang{position:relative;z-index:6;display:grid;justify-items:center;margin:calc(-1 * clamp(80px,11vw,130px)) 0 18px;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}.hang i{width:2px;height:clamp(60px,9vw,90px);background:linear-gradient(90deg,#5d5347,#fff8e8,#5d5347)}.hb{width:clamp(110px,24vw,160px);aspect-ratio:1}.hb canvas{display:block;width:100%;height:100%}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+.cflame{animation:fl .18s ease-in-out infinite alternate}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;width:min(100%,920px)}
+.info{padding:34px 22px 30px;border-radius:20px;background:radial-gradient(90% 80% at 50% 0%,rgba(160,40,60,.35),transparent 70%),linear-gradient(180deg,#2a0008,#130003);box-shadow:inset 0 0 0 1.5px var(--cream),inset 0 0 0 6px #2a0008,inset 0 0 0 7px rgba(244,219,175,.4),0 24px 50px rgba(0,0,0,.55)}
+.info h3{margin:0 0 12px;font-size:15px;font-weight:500;letter-spacing:.08em;color:var(--cream2)}
+.info p{margin:0;font-size:19px;line-height:1.4}
+.info small{display:block;margin-top:10px;font-size:15px;color:var(--cream2);font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--cream);color:var(--cream);background:rgba(20,0,5,.4);font:500 14px/1 "Fraunces",serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,box-shadow .25s}
+.btn:hover{background:rgba(244,219,175,.12);box-shadow:0 0 22px rgba(244,219,175,.2)}
+.btn.solid{background:var(--cream);color:var(--wine);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.btn.solid:hover{background:#fff0d2}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.choice input:focus-visible+span,#tap:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+/* ticket */
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px;width:min(100%,700px);text-align:start;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));
+ -webkit-mask:radial-gradient(circle at calc(100% - 120px) 0,#0000 15px,#000 16px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 120px) 100%,#0000 15px,#000 16px) bottom/100% 51% no-repeat;
+ mask:radial-gradient(circle at calc(100% - 120px) 0,#0000 15px,#000 16px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 120px) 100%,#0000 15px,#000 16px) bottom/100% 51% no-repeat}
+.tmain,.stub{position:relative;background:radial-gradient(90% 70% at 30% 0%,rgba(170,50,70,.35),transparent 70%),var(--crush),linear-gradient(160deg,#6a0414,#2a0008);background-blend-mode:screen,multiply,normal;background-size:auto,380px,auto}
+.tmain{padding:clamp(28px,5vw,40px) clamp(20px,5vw,38px);border-radius:16px 0 0 16px}
+.tmain::before,.stub::before{content:"";position:absolute;inset:9px;border:1px solid rgba(244,219,175,.5);pointer-events:none}
+.tmain::before{right:0;border-right:0;border-radius:10px 0 0 10px}
+.stub{border-radius:0 16px 16px 0;display:grid;place-items:center;border-left:2px dashed rgba(244,219,175,.55)}
+.stub::before{left:0;border-left:0;border-radius:0 10px 10px 0}
+.stub .in{display:flex;gap:12px;align-items:center}
+.stub p,.stub small{margin:0;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.stub p{font-size:17px;letter-spacing:.12em;font-variation-settings:"opsz" 144,"WONK" 1}
+.stub small{font-size:13px;color:var(--cream2);letter-spacing:.1em}
+.tkhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.tkhead b{font-size:15px;font-weight:500;letter-spacing:.1em}
+.tkhead span{font-size:14px;color:var(--cream2);font-style:italic}
+form{display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-size:16px;color:var(--cream2)}
+input[type=text],input[type=number],textarea{width:100%;font:400 17px/1.4 "Fraunces",serif;color:var(--cream);background:rgba(15,0,3,.45);border:1px solid rgba(244,219,175,.42);border-radius:10px;padding:12px 14px;min-height:48px;box-shadow:inset 0 2px 8px rgba(0,0,0,.4)}
+textarea{min-height:88px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(244,219,175,.4)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+.choices legend{font-size:16px;color:var(--cream2);margin-bottom:6px;padding:0}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0}
+.choice span{display:grid;place-items:center;min-height:52px;padding:8px;border:1px solid rgba(244,219,175,.42);border-radius:10px;font-size:16px;text-align:center;cursor:pointer;background:rgba(15,0,3,.35);transition:.2s}
+.choice input:checked+span{background:var(--cream);color:var(--wine);border-color:var(--cream);font-weight:500}
+.err{min-height:1.3em;margin:0;color:#ffc4b8;font-size:15px;text-align:center}
+.thanks{display:none;text-align:center;padding:10px 0}
+.thanks.show{display:block}
+.thanks h3{margin:0;font-size:40px;font-weight:400;text-transform:uppercase;font-variation-settings:"opsz" 144,"WONK" 1}
+.thanks p{margin:8px 0 0}
+.note{font-size:15px;color:var(--cream2);font-style:italic}
+
+footer{padding:80px 18px calc(60px + env(safe-area-inset-bottom));text-align:center;overflow:hidden}
+footer .mono{position:relative;z-index:6;font-size:58px;line-height:1;text-transform:uppercase;font-variation-settings:"opsz" 144,"WONK" 1}
+footer p{position:relative;z-index:6;margin:10px 0 0;font-size:13px;letter-spacing:.2em;color:var(--cream2)}
+
+@media (max-width:600px){
+ .ticket{grid-template-columns:minmax(0,1fr);
+  -webkit-mask:radial-gradient(circle at 0 70px,#0000 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle at 100% 70px,#0000 15px,#000 16px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 70px,#0000 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle at 100% 70px,#0000 15px,#000 16px) right/51% 100% no-repeat}
+ .stub{order:-1;height:70px;border-radius:16px 16px 0 0;border-left:0;border-bottom:2px dashed rgba(244,219,175,.55)}
+ .stub::before{inset:9px 9px 0 9px;border:1px solid rgba(244,219,175,.5);border-bottom:0;border-radius:10px 10px 0 0}
+ .stub p,.stub small{writing-mode:horizontal-tb;transform:none}
+ .tmain{border-radius:0 0 16px 16px}
+ .tmain::before{inset:0 9px 9px 9px;border:1px solid rgba(244,219,175,.5);border-top:0;border-radius:0 0 10px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.reveal,.d{opacity:1}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#c9c6c2"/><stop offset=".55" stop-color="#77736f"/><stop offset=".75" stop-color="#e8e5e1"/><stop offset="1" stop-color="#4f4b47"/></linearGradient>
+  <linearGradient id="champ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7e2"/><stop offset=".4" stop-color="#d8bf8e"/><stop offset=".7" stop-color="#8d7146"/><stop offset="1" stop-color="#e9d5aa"/></linearGradient>
+  <radialGradient id="pearl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#e0dcd6"/><stop offset=".85" stop-color="#85807a"/><stop offset="1" stop-color="#3a3632"/></radialGradient>
+  <radialGradient id="gem" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#e2e9ff"/><stop offset=".7" stop-color="#7d90c8"/><stop offset="1" stop-color="#1b2556"/></radialGradient>
+  <radialGradient id="redb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb0b0"/><stop offset=".4" stop-color="#d21f2e"/><stop offset="1" stop-color="#5e0410"/></radialGradient>
+  <radialGradient id="goldb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff7da"/><stop offset=".45" stop-color="#dcb86c"/><stop offset="1" stop-color="#6b4a14"/></radialGradient>
+  <radialGradient id="navyb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fb2ff"/><stop offset=".45" stop-color="#2a3d8f"/><stop offset="1" stop-color="#0c1236"/></radialGradient>
+  <radialGradient id="glowo"><stop offset="0" stop-color="#fff2c8"/><stop offset=".45" stop-color="#ffb35c" stop-opacity=".8"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>
+  <pattern id="seqW" width="6" height="5.2" patternUnits="userSpaceOnUse"><g fill="url(#pearl)"><circle cx="0" cy="0" r="2.8"/><circle cx="6" cy="0" r="2.8"/><circle cx="3" cy="2.6" r="2.8"/><circle cx="0" cy="5.2" r="2.8"/><circle cx="6" cy="5.2" r="2.8"/></g></pattern>
+  <pattern id="seqR" width="5" height="4.4" patternUnits="userSpaceOnUse"><g fill="url(#redb)"><circle cx="0" cy="0" r="2.4"/><circle cx="5" cy="0" r="2.4"/><circle cx="2.5" cy="2.2" r="2.4"/><circle cx="0" cy="4.4" r="2.4"/><circle cx="5" cy="4.4" r="2.4"/></g></pattern>
+  <pattern id="seqS" width="4.4" height="3.8" patternUnits="userSpaceOnUse"><g fill="url(#pearl)"><circle cx="0" cy="0" r="2.2"/><circle cx="4.4" cy="0" r="2.2"/><circle cx="2.2" cy="1.9" r="2.2"/><circle cx="0" cy="3.8" r="2.2"/><circle cx="4.4" cy="3.8" r="2.2"/></g></pattern>
+  <pattern id="beadS" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r="1.45" fill="url(#pearl)"/></pattern>
+  <pattern id="beadN" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r="1.45" fill="url(#navyb)"/></pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+</svg>
+
+<canvas id="flecks" aria-hidden="true"></canvas>
+
+<main>
+ <section class="hero velvet" id="hero">
+  <!-- decorations: filled by script from data-kind -->
+  <div class="d" data-kind="spray" style="left:-6%;top:-5%;width:clamp(300px,66vw,600px);aspect-ratio:1;--dl:.9s;--sa:5;--sb:85"></div>
+  <div class="d" data-kind="ball" style="left:clamp(-120px,-10vw,-60px);top:clamp(-110px,-9vw,-60px);width:clamp(210px,50vw,400px);aspect-ratio:1;--dl:.6s"></div>
+  <div class="d" data-kind="record" style="left:calc(50% - clamp(40px,7vw,70px));top:clamp(-70px,-6vw,-40px);width:clamp(80px,14vw,140px);aspect-ratio:1;--dl:1.4s;z-index:4"></div>
+  <div class="d" data-kind="star" style="right:clamp(-90px,-7vw,-46px);top:clamp(-70px,-5vw,-30px);width:clamp(220px,52vw,420px);aspect-ratio:1;--dl:.8s;--rot:8deg"></div>
+  <div class="d" data-kind="pinks" style="right:12%;top:20%;width:clamp(60px,12vw,110px);aspect-ratio:1;--dl:1.6s"></div>
+  <div class="d" data-kind="sparkle" style="left:7%;top:47%;width:clamp(26px,5vw,46px);aspect-ratio:1;--dl:1.7s"></div>
+  <div class="d" data-kind="couple" style="left:clamp(2px,2vw,140px);top:clamp(170px,24%,32%);width:clamp(84px,21vw,160px);aspect-ratio:1;--dl:1.2s"></div>
+  <div class="d" data-kind="card" style="right:clamp(-40px,-6vw,-20px);top:34%;width:clamp(64px,13vw,120px);aspect-ratio:.72;--dl:1.3s;--rot:14deg"></div>
+  <div class="d" data-kind="card" style="left:clamp(-30px,-3vw,-12px);bottom:22%;width:clamp(84px,19vw,160px);aspect-ratio:.72;--dl:1.1s;--rot:-9deg"></div>
+  <div class="d" data-kind="star" style="left:clamp(10px,10vw,280px);bottom:12px;width:clamp(170px,38vw,300px);aspect-ratio:1;--dl:1s;--rot:-6deg"></div>
+  <div class="d" data-kind="spray" style="right:-6%;bottom:0;width:clamp(300px,66vw,600px);aspect-ratio:1;--dl:.9s;--sa:185;--sb:265"></div>
+  <div class="d" data-kind="ball" style="right:clamp(-110px,-9vw,-50px);bottom:16px;width:clamp(200px,46vw,380px);aspect-ratio:1;--dl:.7s"></div>
+  <div class="d" data-kind="record" style="left:clamp(150px,46vw,48%);bottom:22px;width:clamp(64px,12vw,110px);aspect-ratio:1;--dl:1.5s;z-index:4"></div>
+  <div class="d" data-kind="pinks" style="left:6%;bottom:30%;width:clamp(50px,9vw,90px);aspect-ratio:1;--dl:1.8s"></div>
+  <div class="d" data-kind="sparkle" style="right:20%;bottom:22%;width:clamp(26px,5vw,44px);aspect-ratio:1;--dl:1.9s"></div>
+
+  <div class="inv">
+   <p class="sm">Together with love</p>
+   <h1>Omar &amp;<br>Mirihan</h1>
+   <p class="sm">Invite you to celebrate their<br>wedding</p>
+   <p class="day">13<sup>th</sup></p>
+   <p class="mon">March</p>
+   <p class="sm ven">7:00 PM &nbsp;|&nbsp; InterContinental Semiramis,<br>Teeba Ballroom</p>
+   <p class="sm tie">Black tie</p>
+   <p class="it">Saturday · 2027 · Cairo</p>
+   <a class="scrollcue" href="#countdown"><span class="sm" style="font-size:13px">Details &amp; RSVP</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+  </div>
+
+  <canvas id="curtain" aria-hidden="true"></canvas>
+  <div class="cue" aria-hidden="true"><b>You're invited</b><span>Tap to raise the curtain</span></div>
+  <button id="tap" aria-label="Open the curtains to see the invitation"></button>
+ </section>
+
+ <section class="band velvet" id="countdown">
+  <div class="d" data-kind="star" style="left:clamp(-50px,-5vw,-24px);top:20px;width:clamp(110px,18vw,180px);aspect-ratio:1;--rot:10deg"></div>
+  <div class="d" data-kind="coupes" style="right:clamp(4px,6vw,90px);bottom:4%;width:clamp(70px,12vw,120px);aspect-ratio:1"></div>
+  <div class="d" data-kind="sparkle" style="right:14%;top:14%;width:34px;aspect-ratio:1"></div>
+  <div class="marquee reveal" id="marquee">
+   <h2>Until the curtain rises</h2>
+   <div class="count">
+    <div><b id="cd-d">--</b><span>days</span></div>
+    <div><b id="cd-h">--</b><span>hours</span></div>
+    <div><b id="cd-m">--</b><span>minutes</span></div>
+    <div><b id="cd-s">--</b><span>seconds</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band velvet" id="evening">
+  <div class="d" data-kind="star" style="right:clamp(-50px,-5vw,-24px);top:24px;width:clamp(110px,18vw,180px);aspect-ratio:1;--rot:14deg"></div>
+  <div class="d" data-kind="card" style="left:clamp(-24px,-2vw,-8px);bottom:10%;width:clamp(60px,10vw,100px);aspect-ratio:.72;--rot:-12deg"></div>
+  <div class="d" data-kind="pinks" style="left:8%;top:12%;width:70px;aspect-ratio:1"></div>
+  <div class="hang" aria-hidden="true"><i></i><div class="hb" data-kind="ball"></div></div>
+  <div class="reveal" style="width:100%;display:grid;justify-items:center">
+   <h2>The evening</h2>
+   <p class="lede">Everything you need for the night</p>
+   <div class="grid">
+    <div class="info"><h3>WHEN</h3><p>Saturday, 13 March 2027</p><p>Guests from 7:00 PM</p></div>
+    <div class="info"><h3>WHERE</h3><p>Teeba Ballroom</p><p>InterContinental Cairo Semiramis</p><small>Corniche El Nil, Garden City, Cairo</small></div>
+    <div class="info"><h3>DRESS CODE</h3><p>Black tie</p><small>Dress for a night at the theatre</small></div>
+   </div>
+   <div class="btns">
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=InterContinental+Cairo+Semiramis" target="_blank" rel="noopener">Open in Maps</a>
+    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Omar+%26+Mirihan%27s+Wedding&dates=20270313T170000Z/20270313T220000Z&details=Black+tie.+Teeba+Ballroom.&location=InterContinental+Cairo+Semiramis%2C+Corniche+El+Nil%2C+Cairo" target="_blank" rel="noopener">Add to calendar</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="band velvet" id="rsvp">
+  <div class="d" data-kind="star" style="right:clamp(-50px,-5vw,-24px);top:20px;width:clamp(110px,18vw,180px);aspect-ratio:1;--rot:-12deg"></div>
+  <div class="d" data-kind="record" style="left:clamp(-40px,-3vw,-20px);bottom:6%;width:clamp(70px,11vw,110px);aspect-ratio:1"></div>
+  <div class="d" data-kind="sparkle" style="left:12%;top:10%;width:38px;aspect-ratio:1"></div>
+  <div class="reveal" style="width:100%;display:grid;justify-items:center">
+   <h2>Kindly reply</h2>
+   <p class="lede">Your seat is waiting. Please reply by 1 February 2027</p>
+   <div class="ticket">
+    <div class="tmain">
+     <div class="tkhead"><b>ADMIT ONE</b><span>Omar &amp; Mirihan · Opening night</span></div>
+     <form id="rsvpForm" novalidate>
+      <label class="f">Your name
+       <input type="text" id="name" autocomplete="name" placeholder="Full name">
+      </label>
+      <fieldset class="choices">
+       <legend>Will you join us?</legend>
+       <label class="choice"><input type="radio" name="att" value="yes"><span>Joyfully accepts</span></label>
+       <label class="choice"><input type="radio" name="att" value="no"><span>Regretfully declines</span></label>
+      </fieldset>
+      <label class="f" id="countWrap">Number of guests, including you
+       <input type="number" id="count" min="1" max="10" value="1" inputmode="numeric">
+      </label>
+      <label class="f">A note for the couple (optional)
+       <textarea id="msg" placeholder="Wishes, dietary needs, anything we should know"></textarea>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn solid" type="submit">Send RSVP</button>
+     </form>
+     <div class="thanks" id="thanks" role="status">
+      <h3>Thank you</h3>
+      <p id="thanksMsg"></p>
+      <p class="note">WhatsApp should now be open with your reply ready. Just press send.</p>
+      <div class="btns" style="margin-top:20px"><a class="btn" id="waAgain" href="#" target="_blank" rel="noopener">Open WhatsApp again</a><button class="btn" type="button" id="edit">Change my reply</button></div>
+     </div>
+    </div>
+    <div class="stub"><div class="in"><p>13 · III · 2027</p><small>No. 0313</small></div></div>
+   </div>
+  </div>
+ </section>
+
+ <footer class="velvet">
+  <div class="d" data-kind="ball" style="left:clamp(-40px,-4vw,-20px);bottom:16px;width:clamp(100px,16vw,160px);aspect-ratio:1"></div>
+  <div class="d" data-kind="star" style="right:clamp(-40px,-4vw,-20px);top:16px;width:clamp(100px,16vw,160px);aspect-ratio:1"></div>
+  <div class="mono">O &amp; M</div>
+  <p>13 · 03 · 2027 · CAIRO</p>
+ </footer>
+</main>
+
+<script>
+{
+ // RSVP replies go to this WhatsApp number (international format, digits only).
+ const WHATSAPP = "971501309219";
+ const WEDDING = new Date("2027-03-13T19:00:00+02:00");
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+ const ease = x => -(Math.cos(Math.PI * x) - 1) / 2;
+ const hero = document.getElementById("hero");
+ let rs = 7;
+ const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
+ const f1 = v => v.toFixed(1);
+
+ /* ---------- embellishments ---------- */
+ const starPath = (n, Ls, rin) => { let p = ""; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2 - Math.PI / 2, r = i % 2 ? rin : Ls[(i / 2) % Ls.length]; p += (i ? "L" : "M") + f1(Math.cos(a) * r) + " " + f1(Math.sin(a) * r); } return p + "Z"; };
+ const sparklePath = (x0, y0, r0) => { const x = +(+x0).toFixed(1), y = +(+y0).toFixed(1), r = +(+r0).toFixed(1); return `M${x} ${y - r}C${x + r * .12} ${y - r * .12} ${x + r * .12} ${y - r * .12} ${x + r} ${y}C${x + r * .12} ${y + r * .12} ${x + r * .12} ${y + r * .12} ${x} ${y + r}C${x - r * .12} ${y + r * .12} ${x - r * .12} ${y + r * .12} ${x - r} ${y}C${x - r * .12} ${y - r * .12} ${x - r * .12} ${y - r * .12} ${x} ${y - r}Z`; };
+ const K = {
+  star() {
+   const outer = starPath(8, [97, 62], 26), mid = starPath(8, [72, 46], 19), inn = starPath(8, [46, 28], 10);
+   let s = `<svg viewBox="-100 -100 200 200"><g class="inner"><path d="${outer}" fill="#2c2b30"/><path d="${outer}" fill="url(#beadS)"/>`;
+   s += `<path d="${mid}" fill="url(#beadN)" opacity=".95"/><path d="${mid}" fill="none" stroke="url(#silv)" stroke-width="2.6" stroke-dasharray=".1 3.6" stroke-linecap="round"/>`;
+   s += `<path d="${inn}" fill="url(#beadS)"/>`;
+   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 - Math.PI / 2, L = i % 2 ? 46 : 90; s += `<line x1="${f1(Math.cos(a) * 16)}" y1="${f1(Math.sin(a) * 16)}" x2="${f1(Math.cos(a) * L)}" y2="${f1(Math.sin(a) * L)}" stroke="url(#silv)" stroke-width="3" stroke-dasharray="6 2.2" stroke-linecap="round"/>`; }
+   s += `<path d="${outer}" fill="none" stroke="url(#silv)" stroke-width="2.2" stroke-dasharray=".1 3.2" stroke-linecap="round"/>`;
+   s += `<circle r="22" fill="#2c2b30" stroke="url(#silv)" stroke-width="1.5"/>`;
+   for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; s += `<circle cx="${f1(Math.cos(a) * 18)}" cy="${f1(Math.sin(a) * 18)}" r="3.4" fill="url(#pearl)"/>`; }
+   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + .2; s += `<circle cx="${f1(Math.cos(a) * 10)}" cy="${f1(Math.sin(a) * 10)}" r="2.6" fill="url(#navyb)"/>`; }
+   s += `<circle r="6.5" fill="url(#gem)" filter="url(#glow)"/>`;
+   for (let i = 0; i < 6; i++) { const a = rnd() * 6.28, r = 60 + rnd() * 40; s += `<path class="tw" style="animation-delay:${f1(rnd() * 2.6)}s" d="${sparklePath(f1(Math.cos(a) * r), f1(Math.sin(a) * r), 3 + rnd() * 4)}" fill="#fff" filter="url(#glow)"/>`; }
+   return s + `</g></svg>`;
+  },
+  spray(el) {
+   const a0 = +getComputedStyle(el).getPropertyValue("--sa") || 0, a1 = +getComputedStyle(el).getPropertyValue("--sb") || 90;
+   const ox = a0 > 90 ? 200 : 0, oy = a0 > 90 ? 200 : 0;
+   let s = `<svg viewBox="0 0 200 200">`;
+   const n = 26;
+   for (let i = 0; i < n; i++) {
+    const a = (a0 + (a1 - a0) * (i + .5) / n + (rnd() - .5) * 4) * Math.PI / 180, L1 = 55 + rnd() * 60, L2 = L1 + 20 + rnd() * 60;
+    const cx = Math.cos(a), cy = Math.sin(a), X = d => f1(ox + cx * d), Y = d => f1(oy + cy * d);
+    s += `<line x1="${X(40)}" y1="${Y(40)}" x2="${X(L1)}" y2="${Y(L1)}" stroke="${i % 3 ? "url(#silv)" : "url(#champ)"}" stroke-width="2.2" stroke-dasharray="7 2.6" stroke-linecap="round"/>`;
+    for (let d = L1 + 5; d < L2; d += 7.5) s += `<circle cx="${X(d)}" cy="${Y(d)}" r="2.6" fill="url(#pearl)"/><circle cx="${X(d)}" cy="${Y(d)}" r=".8" fill="#4a4540"/>`;
+    s += `<path d="M${X(L2)} ${Y(L2)}m-3 0l3-6 3 6-3 6z" fill="url(#gem)" filter="url(#glow)"/>`;
+   }
+   return s + `</svg>`;
+  },
+  rocket() {
+   let s = `<svg viewBox="-40 -80 80 160"><g class="inner"><g class="float">`;
+   s += `<ellipse cx="0" cy="66" rx="14" ry="22" fill="url(#glowo)" filter="url(#soft)" class="flame"/>`;
+   for (let k = -1; k <= 1; k++) for (let d = 0; d < 5; d++) s += `<circle class="flame" cx="${k * 5}" cy="${52 + d * 5 + Math.abs(k) * -2}" r="${f1(2.6 - d * .4)}" fill="${d < 2 ? "url(#goldb)" : "url(#redb)"}"/>`;
+   s += `<path d="M-18 16C-32 24-37 42-35 56L-15 42Z" fill="#4a0612"/><path d="M18 16C32 24 37 42 35 56L15 42Z" fill="#4a0612"/>`;
+   s += `<path d="M-18 16C-32 24-37 42-35 56L-15 42Z M18 16C32 24 37 42 35 56L15 42Z" fill="none" stroke="url(#champ)" stroke-width="2.4" stroke-dasharray=".1 3.2" stroke-linecap="round"/>`;
+   s += `<path d="M-12 42L12 42 9 50-9 50Z" fill="url(#silv)"/>`;
+   const body = "M0-72C22-44 25 8 18 44L-18 44C-25 8-22-44 0-72Z";
+   s += `<path d="${body}" fill="#2c2b30"/><path d="${body}" fill="url(#seqS)"/><path d="${body}" fill="none" stroke="url(#silv)" stroke-width="1.6"/>`;
+   s += `<path d="M0-72C10-60 14-50 15.5-42L-15.5-42C-14-50-10-60 0-72Z" fill="url(#seqR)" stroke="#5e0410" stroke-width=".8"/>`;
+   s += `<line x1="-20" y1="20" x2="20" y2="20" stroke="url(#champ)" stroke-width="3" stroke-dasharray=".1 3.4" stroke-linecap="round"/>`;
+   s += `<circle cy="-16" r="10.5" fill="none" stroke="url(#champ)" stroke-width="2.8" stroke-dasharray=".1 3.3" stroke-linecap="round"/><circle cy="-16" r="8" fill="url(#gem)"/><circle cx="-3" cy="-19" r="2" fill="#fff" opacity=".9"/>`;
+   s += `<line x1="0" y1="-2" x2="0" y2="44" stroke="#2c2b30" stroke-width="5"/><line x1="0" y1="-2" x2="0" y2="44" stroke="url(#navyb)" stroke-width="3" stroke-dasharray=".1 3" stroke-linecap="round"/>`;
+   return s + `</g></g></svg>`;
+  },
+  couple() {
+   let s = `<svg viewBox="0 0 120 120"><g class="inner">`;
+   s += `<path class="tw" d="M60 22c-5-4-8-6.5-8-9.5 0-2.2 1.7-3.8 3.8-3.8 1.9 0 3.4 1.1 4.2 2.8.8-1.7 2.3-2.8 4.2-2.8 2.1 0 3.8 1.6 3.8 3.8 0 3-3 5.5-8 9.5z" fill="url(#seqR)" stroke="#6a0410" stroke-width=".6"/>`;
+   s += `<g class="sway1"><path d="M30 104L32 78 44 78 46 104" fill="#141317"/><path d="M38 78V104" stroke="#000" stroke-width="1"/>`;
+   s += `<path d="M24 34Q38 26 52 34L54 80H22Z" fill="#17161b"/><path d="M24 34Q38 26 52 34L54 80H22Z" fill="url(#seqS)" opacity=".22"/>`;
+   s += `<path d="M33 30L38 54 43 30Z" fill="#f4efe6"/><path d="M33 30L38 54 30 50Z M43 30L38 54 46 50Z" fill="#26252b"/><path d="M33 30L38 54 30 50 M43 30L38 54 46 50" fill="none" stroke="url(#silv)" stroke-width="1.6" stroke-dasharray=".1 2.6" stroke-linecap="round"/>`;
+   s += `<path d="M33 30L38 33 33 36Z M43 30L38 33 43 36Z" fill="url(#redb)"/><circle cx="38" cy="33" r="1.4" fill="#6a0410"/>`;
+   s += `<circle cx="38" cy="60" r="1.3" fill="url(#pearl)"/><circle cx="38" cy="66" r="1.3" fill="url(#pearl)"/><path d="M26 42L22 70M50 42L54 70" stroke="#000" stroke-width=".8" opacity=".6"/></g>`;
+   s += `<g class="sway2"><path d="M74 32L78 26M90 32L86 26" stroke="url(#silv)" stroke-width="1.4"/>`;
+   const dress = "M73 32Q82 36 91 32L89 52Q88 56 92 62L104 106Q82 112 60 106L72 62Q76 56 75 52Z";
+   s += `<path d="${dress}" fill="#efe8dc"/><path d="${dress}" fill="url(#seqW)"/><path d="${dress}" fill="none" stroke="url(#silv)" stroke-width=".8"/>`;
+   s += `<path d="M75 54Q82 57 89 54" fill="none" stroke="url(#champ)" stroke-width="2.4" stroke-dasharray=".1 2.6" stroke-linecap="round"/>`;
+   s += `<path d="M66 104Q82 109 98 104" fill="none" stroke="url(#redb)" stroke-width="2" stroke-dasharray=".1 3" stroke-linecap="round"/></g>`;
+   for (let i = 0; i < 4; i++) s += `<path class="tw" style="animation-delay:${f1(i * .6)}s" d="${sparklePath(14 + i * 30 + rnd() * 8, 10 + rnd() * 14, 2.5 + rnd() * 2)}" fill="#fff" filter="url(#glow)"/>`;
+   return s + `</g></svg>`;
+  },
+  coupes() {
+   const glass = (rot) => `<g transform="rotate(${rot} 60 112)"><path d="M38 44Q60 70 82 44Z" fill="url(#champ)" opacity=".85"/><path d="M36 42Q60 76 84 42" fill="rgba(255,255,255,.12)" stroke="url(#silv)" stroke-width="1.6"/><ellipse cx="60" cy="42" rx="24" ry="3.4" fill="rgba(255,248,230,.35)" stroke="url(#silv)" stroke-width="1.2"/><circle cx="54" cy="52" r="1.1" fill="#fff"/><circle cx="62" cy="49" r=".9" fill="#fff"/><circle cx="66" cy="54" r="1" fill="#fff"/><path d="M59 60V108M61 60V108" stroke="url(#silv)" stroke-width="1.4"/><ellipse cx="60" cy="110" rx="14" ry="3.2" fill="url(#silv)"/></g>`;
+   let s = `<svg viewBox="0 0 120 120"><g class="inner">${glass(-22)}${glass(22)}`;
+   s += `<path class="tw" d="${sparklePath(60, 16, 9)}" fill="#fff" filter="url(#glow)"/><path class="tw" style="animation-delay:.8s" d="${sparklePath(44, 8, 4)}" fill="#fff"/><path class="tw" style="animation-delay:1.4s" d="${sparklePath(78, 10, 5)}" fill="#fff"/>`;
+   return s + `</g></svg>`;
+  },
+  card() {
+   const heart = "M50 96C24 78 14 64 14 50 14 40 22 32 31 32 39 32 45 37 50 44 55 37 61 32 69 32 78 32 86 40 86 50 86 64 76 78 50 96Z";
+   let s = `<svg viewBox="0 0 100 140"><g class="inner"><rect x="1" y="1" width="98" height="138" rx="9" fill="#efebe5"/><rect x="1" y="1" width="98" height="138" rx="9" fill="url(#seqW)"/>`;
+   s += `<rect x="6" y="6" width="88" height="128" rx="6" fill="none" stroke="url(#redb)" stroke-width="2.6" stroke-dasharray=".1 4" stroke-linecap="round"/>`;
+   s += `<g transform="translate(0 6)"><path d="${heart}" fill="url(#seqR)" stroke="#6a0410" stroke-width="1.4"/><path d="${heart}" fill="none" stroke="#ff9d9d" stroke-width="1" stroke-dasharray=".1 3" stroke-linecap="round" transform="translate(50 64) scale(.82) translate(-50 -64)"/></g>`;
+   s += `<text x="13" y="26" font-family="Fraunces,serif" font-size="18" fill="#a30d1c" text-anchor="middle">A</text><path d="M13 38c-4-3-6-5-6-7 0-1.6 1.2-2.8 2.7-2.8 1.4 0 2.6.9 3.3 2.2.7-1.3 1.9-2.2 3.3-2.2 1.5 0 2.7 1.2 2.7 2.8 0 2-2 4-6 7z" fill="#c4111f"/>`;
+   s += `<g transform="rotate(180 50 70)"><text x="13" y="26" font-family="Fraunces,serif" font-size="18" fill="#a30d1c" text-anchor="middle">A</text><path d="M13 38c-4-3-6-5-6-7 0-1.6 1.2-2.8 2.7-2.8 1.4 0 2.6.9 3.3 2.2.7-1.3 1.9-2.2 3.3-2.2 1.5 0 2.7 1.2 2.7 2.8 0 2-2 4-6 7z" fill="#c4111f"/></g>`;
+   return s + `</g></svg>`;
+  },
+  record() {
+   let s = `<svg viewBox="-50 -50 100 100"><g class="spinrec"><circle r="49" fill="#0d0b0c"/>`;
+   for (let r = 18; r < 48; r += 1.4) s += `<circle r="${f1(r)}" fill="none" stroke="rgba(255,255,255,${r % 4 < 1.4 ? .09 : .04})" stroke-width=".6"/>`;
+   s += `<path d="M0 0L-30-38A49 49 0 0 1 8-48Z" fill="rgba(255,255,255,.07)"/><path d="M0 0L30 38A49 49 0 0 1-8 48Z" fill="rgba(255,255,255,.05)"/>`;
+   s += `<circle r="16" fill="#8f0c1d"/><circle r="13" fill="none" stroke="#f4dbaf" stroke-width="1.2" stroke-dasharray=".1 2.4" stroke-linecap="round"/><text y="2.2" font-family="Fraunces,serif" font-size="6.4" fill="#f4dbaf" text-anchor="middle">O &amp; M</text><circle r="1.6" fill="#1a1718"/>`;
+   return s + `</g></svg>`;
+  },
+  sparkle() { return `<svg viewBox="-50 -50 100 100"><path class="tw" d="${sparklePath(0, 0, 46)}" fill="url(#silv)" stroke="#fff" stroke-width="1" filter="url(#glow)"/><circle r="5" fill="#fff" filter="url(#glow)"/></svg>`; },
+  pinks() {
+   let s = `<svg viewBox="0 0 100 100">`;
+   for (let i = 0; i < 9; i++) { const x = 10 + rnd() * 80, y = 10 + rnd() * 80, r = 3 + rnd() * 6; s += `<path class="tw" style="animation-delay:${f1(rnd() * 2.6)}s" d="${i % 3 ? starPath(5, [r], r * .45).replace(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g, (m, a, b) => f1(+a + x) + " " + f1(+b + y)) : sparklePath(f1(x), f1(y), r * 1.3)}" fill="${i % 3 ? "#f0a8b8" : "#fff"}" opacity=".9"/>`; }
+   return s + `</svg>`;
+  }
+ };
+ const balls = [];
+ document.querySelectorAll(".d, .hb").forEach(el => {
+  const k = el.dataset.kind;
+  if (k === "ball") { const c = document.createElement("canvas"); c.className = "ball"; el.appendChild(c); balls.push({ c, x: c.getContext("2d"), el, seeds: null, off: rnd() * 6 }); }
+  else if (K[k]) el.innerHTML = K[k](el);
+ });
+ const decoIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); decoIO.unobserve(e.target); } }), { threshold: .1 });
+ document.querySelectorAll(".band .d, footer .d").forEach(el => { el.style.opacity = ""; decoIO.observe(el); });
+
+ /* ---------- curtain renderer ---------- */
+ const cv = document.getElementById("curtain"), ctx = cv.getContext("2d");
+ const off = document.createElement("canvas"), octx = off.getContext("2d");
+ const val = document.createElement("canvas"), vctx = val.getContext("2d");
+ let W = 0, H = 0, DPR = 1, LW = 0, LH = 0, VH = 100, img = null, noise = null, hmask = null, HA = 1;
+ const LUT = new Uint8Array(768);
+ {
+  const st = [[0, [10, 0, 4]], [.24, [40, 0, 10]], [.48, [86, 10, 20]], [.68, [120, 28, 46]], [.85, [150, 50, 72]], [1, [232, 160, 170]]];
+  for (let i = 0; i < 256; i++) { const v = i / 255; let k = 0; while (k < st.length - 2 && v > st[k + 1][0]) k++; const [a, ca] = st[k], [b, cb] = st[k + 1], f = (v - a) / (b - a); for (let c = 0; c < 3; c++) LUT[i * 3 + c] = ca[c] + (cb[c] - ca[c]) * f; }
+ }
+ const heartPath = c => { c.beginPath(); c.moveTo(54, 96); c.bezierCurveTo(20, 70, 4, 52, 4, 31); c.bezierCurveTo(4, 15, 16, 4, 30, 4); c.bezierCurveTo(41, 4, 49, 10, 54, 19); c.bezierCurveTo(59, 10, 67, 4, 78, 4); c.bezierCurveTo(92, 4, 104, 15, 104, 31); c.bezierCurveTo(104, 52, 88, 70, 54, 96); c.closePath(); };
+ const goldG = (c, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); [["#5d5347", 0], ["#cdbd9e", .3], ["#fff8e8", .45], ["#9c8e78", .7], ["#4f463b", 1]].forEach(([col, o]) => g.addColorStop(o, col)); return g; };
+ const tassel = (c, x, y, h) => {
+  c.fillStyle = goldG(c, x - 6, y, x + 6, y); c.beginPath(); c.arc(x, y + 4, 5, 0, 7); c.fill();
+  c.beginPath(); c.ellipse(x, y + 11, 4, 3, 0, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(x - 3, y + 13); c.lineTo(x + 3, y + 13); c.lineTo(x + 8, y + h); c.lineTo(x - 8, y + h); c.closePath(); c.fill();
+  c.strokeStyle = "rgba(60,30,5,.55)"; c.lineWidth = .8; for (let k = -6; k <= 6; k += 2) { c.beginPath(); c.moveTo(x + k * .4, y + 14); c.lineTo(x + k, y + h); c.stroke(); }
+ };
+ const buildValance = () => {
+  VH = Math.round(clamp(H * .13, 78, 150));
+  document.documentElement.style.setProperty("--vh", VH + "px");
+  val.width = Math.round(W * DPR); val.height = Math.round((VH + 30) * DPR);
+  const c = vctx; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, VH + 30);
+  for (let x = 0; x < W; x += 16) { const g = c.createLinearGradient(x, 0, x + 16, 0); g.addColorStop(0, "#1e0005"); g.addColorStop(.45, "#6e1426"); g.addColorStop(.6, "#93304a"); g.addColorStop(1, "#1e0005"); c.fillStyle = g; c.fillRect(x, 0, 16.5, VH * .48); }
+  const sh = c.createLinearGradient(0, 0, 0, VH * .48); sh.addColorStop(0, "rgba(0,0,0,.75)"); sh.addColorStop(.6, "rgba(0,0,0,.1)"); sh.addColorStop(1, "rgba(0,0,0,.45)"); c.fillStyle = sh; c.fillRect(0, 0, W, VH * .48);
+  const n = W < 600 ? 3 : W < 1000 ? 4 : 5, sw = W / n;
+  for (let i = 0; i < n; i++) {
+   const x0 = i * sw - 4, x1 = (i + 1) * sw + 4, xm = (x0 + x1) / 2;
+   const g = c.createLinearGradient(0, VH * .3, 0, VH * .9); g.addColorStop(0, "#2a0009"); g.addColorStop(.38, "#7a1a30"); g.addColorStop(.55, "#a8445c"); g.addColorStop(.75, "#560a14"); g.addColorStop(1, "#1e0005");
+   c.save(); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 14 * DPR; c.shadowOffsetY = 6 * DPR;
+   c.fillStyle = g; c.beginPath(); c.moveTo(x0, VH * .28); c.quadraticCurveTo(xm, VH * .62, x1, VH * .28); c.lineTo(x1, VH * .42); c.quadraticCurveTo(xm, VH * 1.3, x0, VH * .42); c.closePath(); c.fill(); c.restore();
+   c.strokeStyle = "rgba(20,0,2,.35)"; c.lineWidth = 2.5;
+   for (let k = 1; k <= 3; k++) { c.beginPath(); c.moveTo(x0 + k * 5, VH * (.36 + k * .03)); c.quadraticCurveTo(xm, VH * (.66 + k * .16), x1 - k * 5, VH * (.36 + k * .03)); c.stroke(); }
+   c.strokeStyle = "rgba(255,140,150,.25)"; c.lineWidth = 1.5;
+   for (let k = 1; k <= 3; k++) { c.beginPath(); c.moveTo(x0 + k * 5, VH * (.38 + k * .03)); c.quadraticCurveTo(xm, VH * (.7 + k * .16), x1 - k * 5, VH * (.38 + k * .03)); c.stroke(); }
+   // fringe
+   for (let t = 0; t <= 1; t += 2.6 / sw) { const a = 1 - t, x = a * a * x0 + 2 * a * t * xm + t * t * x1, y = a * a * VH * .42 + 2 * a * t * VH * 1.3 + t * t * VH * .42; c.strokeStyle = (Math.round(t * sw / 2.6) % 2) ? "#efe2c4" : "#7d705c"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 11); c.stroke(); }
+   c.strokeStyle = goldG(c, x0, 0, x1, 0); c.lineWidth = 4; c.beginPath(); c.moveTo(x0, VH * .42); c.quadraticCurveTo(xm, VH * 1.3, x1, VH * .42); c.stroke();
+  }
+  c.fillStyle = goldG(c, 0, 0, W, 0); c.fillRect(0, VH * .26, W, 3);
+  for (let i = 0; i <= n; i++) tassel(c, clamp(i * sw, 10, W - 10), VH * .3, VH * .62);
+ };
+ const size = () => {
+  const r = hero.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  const f = Math.min(.9, Math.sqrt(380000 / (W * H)));
+  LW = Math.max(60, Math.round(W * f)); LH = Math.max(60, Math.round(H * f)); off.width = LW; off.height = LH; img = octx.createImageData(LW, LH);
+  noise = new Float32Array(LW * LH); const col = new Float32Array(LW); let s = 0;
+  for (let x = 0; x < LW; x++) { s = s * .82 + (Math.random() - .5) * .14; col[x] = s; }
+  for (let i = 0; i < noise.length; i++) noise[i] = (Math.random() - .5) * .08 + col[i % LW] * .55;
+  const hc = document.createElement("canvas"); hc.width = LW; hc.height = LH; const hx = hc.getContext("2d");
+  const hs = Math.min(W * .8, 520, H * .48) * f, sc = hs / 108;
+  hx.translate(LW / 2, LH * .46); hx.scale(sc, sc); hx.translate(-54, -50);
+  hx.shadowColor = "#fff"; hx.shadowBlur = 34 * f; hx.fillStyle = "#fff"; heartPath(hx); hx.fill();
+  const hd = hx.getImageData(0, 0, LW, LH).data; hmask = new Float32Array(LW * LH);
+  for (let i = 0; i < hmask.length; i++) hmask[i] = hd[i * 4 + 3] / 255;
+  buildValance();
+ };
+ const prof = (yn) => { const tie = .6, narrow = W < 600 ? .065 : .085, d = yn < tie ? (tie - yn) / tie : (yn - tie) / (1 - tie); return narrow + (W < 600 ? .07 : .1) * Math.pow(d, 1.5) * (yn < tie ? 1 : 1.6); };
+ const panels = (p, t) => {
+  const d = img.data; d.fill(0);
+  const N = W < 600 ? 5.5 : 8.5, TP = Math.PI * 2;
+  for (let y = 0; y < LH; y++) {
+   const yn = y / LH, e = ease(clamp(p * 1.18 - yn * .18, 0, 1));
+   const wpx = (.52 * (1 - e) + (prof(yn) * .6) * e * (1 - e) * 1.6) * LW;
+   const vs = 1 - .55 * Math.pow(1 - yn, 9) - .55 * Math.pow(yn, 6);
+   const sway = Math.sin(yn * 4 + t * 1.1) * .2 * (1 - e * .6) + e * (1 - e) * Math.sin(yn * 10 - t * 4) * 1.4;
+   const row = y * LW, xmax = Math.min(LW, Math.ceil(wpx) + 1);
+   for (let x = 0; x < xmax; x++) {
+    const u = x / wpx, a = wpx - x, al = a >= 1 ? 255 : (a * 255) | 0;
+    for (let side = 0; side < 2; side++) {
+     const ph = u * N * TP + sway + (side ? 2.3 : 0), c = Math.cos(ph);
+     let b = .4 + .3 * c + .3 * Math.pow(Math.max(0, Math.sin(ph + .7)), 12);
+     b *= vs; if (u > .92) b *= 1 - Math.min(1, (u - .92) / .08) * .5; b *= .65 + .35 * Math.min(1, u * 5);
+     const xi = side ? LW - 1 - x : x; b += noise[row + xi];
+     const hm = hmask[row + xi] * HA; if (hm > 0) b = b * (1 + hm * .9) + hm * .2;
+     const v = b <= 0 ? 0 : b >= 1 ? 255 : (b * 255) | 0, o = (row + xi) * 4;
+     if (side && d[o + 3] && x === xmax - 1) continue;
+     d[o] = LUT[v * 3]; d[o + 1] = LUT[v * 3 + 1]; d[o + 2] = LUT[v * 3 + 2]; d[o + 3] = al;
+    }
+   }
+  }
+  octx.putImageData(img, 0, 0);
+ };
+ const dust = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + .4, v: Math.random() * .02 + .008 }));
+ const drawStage = (p, t) => {
+  HA = (1 - clamp(p * 2.4, 0, 1)) * (.85 + .15 * Math.sin(t * 2.2)); panels(p, t);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(off, 0, 0, W, H);
+  const A = 1 - clamp(p * 2.4, 0, 1);
+  if (A > 0) {
+   const s = Math.min(W * .82, 540, H * .5), cy = H * .45;
+   ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = A;
+   ctx.fillStyle = "rgba(255,225,230,.55)";
+   dust.forEach(q => { q.y -= q.v * .016; if (q.y < 0) q.y = 1; const yy = q.y * cy, half = 24 + (s * .52 - 24) * q.y; ctx.globalAlpha = A * (.35 + .4 * Math.sin(t * 2 + q.x * 9) ** 2); ctx.beginPath(); ctx.arc(W / 2 + (q.x - .5) * 2 * half, yy, q.s, 0, 7); ctx.fill(); });
+   ctx.globalAlpha = A * (.16 + .06 * Math.sin(t * 2.2));
+   const sc = s / 108;
+   ctx.translate(W / 2, cy + s * .02); ctx.scale(sc, sc); ctx.translate(-54, -50);
+   ctx.shadowColor = "rgba(255,120,150,1)"; ctx.shadowBlur = 40 * DPR; ctx.fillStyle = "rgba(255,170,190,1)"; heartPath(ctx); ctx.fill();
+   ctx.restore();
+  }
+ };
+
+
+
+ /* ---------- mirror balls ---------- */
+ const LAT = 24, LON = 48;
+ const sizeBalls = () => balls.forEach(b => { const S = b.el.clientWidth || 100, d = Math.min(2, devicePixelRatio || 1); b.S = S; b.c.width = S * d; b.c.height = S * d; b.x.setTransform(d, 0, 0, d, 0, 0); if (!b.seeds) b.seeds = Array.from({ length: LAT * LON }, () => [rnd(), rnd()]); });
+ const drawBall = (b, t) => {
+  const bx = b.x, S = b.S, r = S / 2 - 1, c = S / 2, rot = t * .35 + b.off; bx.clearRect(0, 0, S, S);
+  const g = bx.createRadialGradient(c - r * .3, c - r * .35, r * .1, c, c, r); g.addColorStop(0, "#5a5652"); g.addColorStop(1, "#121110");
+  bx.fillStyle = g; bx.beginPath(); bx.arc(c, c, r, 0, 7); bx.fill();
+  const L = [-.45, -.6, .66], gap = .012;
+  for (let i = 0; i < LAT; i++) {
+   const p0 = -Math.PI / 2 + i * Math.PI / LAT, p1 = p0 + Math.PI / LAT, pc = (p0 + p1) / 2;
+   for (let j = 0; j < LON; j++) {
+    const t0 = j * Math.PI * 2 / LON + rot, t1 = t0 + Math.PI * 2 / LON, tc = (t0 + t1) / 2;
+    const nz = Math.cos(pc) * Math.cos(tc); if (nz <= .02) continue;
+    const nx = Math.cos(pc) * Math.sin(tc), ny = Math.sin(pc);
+    const P = (ph, th) => [c + r * Math.cos(ph) * Math.sin(th), c + r * Math.sin(ph)];
+    const q = [P(p0 + gap, t0 + gap), P(p0 + gap, t1 - gap), P(p1 - gap, t1 - gap), P(p1 - gap, t0 + gap)];
+    const [s1, s2] = b.seeds[i * LON + j], dot = nx * L[0] + ny * L[1] + nz * L[2];
+    let v = (.2 + .5 * s1) * (.3 + .7 * nz) + 1.1 * Math.pow(Math.max(0, dot), 20) + (Math.sin(t * 3 + s1 * 40) > .95 ? .7 : 0);
+    v = Math.min(1.2, v);
+    let col;
+    if (s2 < .1) col = [110 + 140 * v, 130 + 125 * v, 160 + 95 * v];
+    else if (s2 < .18) col = [130 + 125 * v, 118 + 115 * v, 80 + 110 * v];
+    else if (s2 < .24) col = [110 + 140 * v, 40 + 90 * v, 50 + 90 * v];
+    else col = [40 + 215 * v, 38 + 212 * v, 36 + 204 * v];
+    bx.fillStyle = `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`;
+    bx.beginPath(); bx.moveTo(q[0][0], q[0][1]); for (let k = 1; k < 4; k++) bx.lineTo(q[k][0], q[k][1]); bx.closePath(); bx.fill();
+   }
+  }
+  const hl = bx.createRadialGradient(c - r * .38, c - r * .42, 0, c - r * .38, c - r * .42, r * .5); hl.addColorStop(0, "rgba(255,255,255,.85)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+  bx.fillStyle = hl; bx.beginPath(); bx.arc(c, c, r, 0, 7); bx.fill();
+  const rim = bx.createRadialGradient(c, c, r * .75, c, c, r); rim.addColorStop(0, "rgba(0,0,0,0)"); rim.addColorStop(1, "rgba(60,0,10,.55)");
+  bx.fillStyle = rim; bx.beginPath(); bx.arc(c, c, r, 0, 7); bx.fill();
+ };
+ const ballVis = new Map();
+ const bio = new IntersectionObserver(es => es.forEach(e => ballVis.set(e.target, e.isIntersecting)));
+ balls.forEach(b => bio.observe(b.el));
+
+ /* ---------- light flecks ---------- */
+ const fc = document.getElementById("flecks"), fx = fc.getContext("2d");
+ let FW = 0, FH = 0;
+ const sizeFlecks = () => { FW = innerWidth; FH = innerHeight; const d = Math.min(2, devicePixelRatio || 1); fc.width = FW * d; fc.height = FH * d; fx.setTransform(d, 0, 0, d, 0, 0); };
+ const flecks = Array.from({ length: innerWidth < 600 ? 30 : 55 }, () => ({ x: Math.random(), y: Math.random(), v: .02 + Math.random() * .04, s: 1 + Math.random() * 2.6, h: Math.random() < .3, ph: Math.random() * 7 }));
+ const drawFlecks = (t, dt) => {
+  fx.clearRect(0, 0, FW, FH);
+  for (const f of flecks) {
+   f.x -= f.v * dt; if (f.x < -.02) { f.x = 1.02; f.y = Math.random(); }
+   const a = .25 + .5 * Math.sin(t * 2 + f.ph) ** 2, x = f.x * FW, y = f.y * FH;
+   fx.fillStyle = f.h ? `rgba(255,160,180,${a * .3})` : `rgba(255,245,230,${a * .26})`; fx.beginPath(); fx.arc(x, y, f.s * 3, 0, 7); fx.fill();
+   fx.fillStyle = f.h ? `rgba(255,195,210,${a})` : `rgba(255,252,240,${a})`; fx.beginPath(); fx.arc(x, y, f.s, 0, 7); fx.fill();
+  }
+ };
+
+ /* ---------- loop ---------- */
+ let state = "closed", p = 0, openStart = 0, last = performance.now();
+ const loop = now => {
+  const t = now / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (state === "opening") { p = clamp((now - openStart) / 2300, 0, 1); if (p >= 1) { state = "open"; hero.classList.add("done"); } }
+  if (state !== "open") drawStage(p, t);
+  if (state !== "closed") { balls.forEach(b => { if (ballVis.get(b.el) !== false) drawBall(b, t); }); if (!document.hidden) drawFlecks(t, dt); }
+  if (!reduce) requestAnimationFrame(loop);
+ };
+ const open = () => {
+  if (state !== "closed") return;
+  state = "opening"; openStart = performance.now(); hero.classList.add("open"); fc.classList.add("on");
+  setTimeout(() => document.body.classList.remove("locked"), reduce ? 0 : 1600);
+  if (reduce) { p = 1; state = "open"; hero.classList.add("done"); drawStage(1, 0); balls.forEach(b => drawBall(b, 0)); }
+ };
+ document.getElementById("tap").addEventListener("click", open);
+ const resize = () => { size(); sizeBalls(); sizeFlecks(); const t = performance.now() / 1000; drawStage(p, t); balls.forEach(b => drawBall(b, t)); };
+ const ro = new ResizeObserver(() => resize()); ro.observe(hero);
+ resize(); requestAnimationFrame(loop);
+
+ /* ---------- marquee bulbs ---------- */
+ const mq = document.getElementById("marquee");
+ const bulbs = () => {
+  mq.querySelectorAll(".bulb").forEach(b => b.remove());
+  const w = mq.clientWidth, h = mq.clientHeight, inset = 17, gap = 26, pts = [];
+  const nx = Math.max(2, Math.round((w - inset * 2) / gap)), ny = Math.max(2, Math.round((h - inset * 2) / gap));
+  for (let i = 0; i < nx; i++) pts.push([inset + i * (w - inset * 2) / nx, inset]);
+  for (let i = 0; i < ny; i++) pts.push([w - inset, inset + i * (h - inset * 2) / ny]);
+  for (let i = 0; i < nx; i++) pts.push([w - inset - i * (w - inset * 2) / nx, h - inset]);
+  for (let i = 0; i < ny; i++) pts.push([inset, h - inset - i * (h - inset * 2) / ny]);
+  mq.insertAdjacentHTML("beforeend", pts.map(([x, y], i) => `<span class="bulb" style="left:${f1(x)}px;top:${f1(y)}px;animation-delay:${(i % 3) * .4}s"></span>`).join(""));
+ };
+ const mro = new ResizeObserver(() => bulbs()); mro.observe(mq);
+
+ /* ---------- reveal on scroll ---------- */
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+ /* ---------- countdown ---------- */
+ const pad = n => String(n).padStart(2, "0");
+ const ids = ["d", "h", "m", "s"].map(k => document.getElementById("cd-" + k));
+ const tick = () => {
+  let s = Math.max(0, WEDDING - Date.now()) / 1000;
+  const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60);
+  ids[0].textContent = d; ids[1].textContent = pad(h); ids[2].textContent = pad(m); ids[3].textContent = pad(Math.floor(s - m * 60));
+ };
+ tick(); const timer = setInterval(tick, 1000);
+
+ /* ---------- RSVP via WhatsApp ---------- */
+ const form = document.getElementById("rsvpForm"), err = document.getElementById("err"), countWrap = document.getElementById("countWrap"), thanks = document.getElementById("thanks");
+ form.addEventListener("change", () => { const a = form.querySelector("input[name=att]:checked"); countWrap.style.display = a && a.value === "no" ? "none" : ""; });
+ try { const sv = JSON.parse(localStorage.getItem("om-rsvp") || "null"); if (sv && sv.name) document.getElementById("name").value = sv.name; } catch (e) {}
+ form.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim(), att = form.querySelector("input[name=att]:checked");
+  const count = clamp(parseInt(document.getElementById("count").value, 10) || 1, 1, 10), msg = document.getElementById("msg").value.trim();
+  if (!name) { err.textContent = "Please add your name."; return; }
+  if (!att) { err.textContent = "Please let us know if you can come."; return; }
+  err.textContent = "";
+  const yes = att.value === "yes";
+  const text = `RSVP for Omar & Mirihan's wedding (13 March 2027)\nName: ${name}\n` + (yes ? `Attending: Yes\nGuests: ${count}` : "Attending: No, sadly") + (msg ? `\nNote: ${msg}` : "");
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  try { localStorage.setItem("om-rsvp", JSON.stringify({ name })); } catch (e) {}
+  document.getElementById("waAgain").href = url;
+  document.getElementById("thanksMsg").textContent = yes ? `We're so happy you'll be there, ${name}. See you on opening night.` : `We'll miss you, ${name}. Thank you for letting us know.`;
+  form.style.display = "none"; thanks.classList.add("show");
+  const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+ });
+ document.getElementById("edit").addEventListener("click", () => { thanks.classList.remove("show"); form.style.display = ""; });
+}
+</script>
+</body>
+</html>
